@@ -2,10 +2,11 @@ import logging
 import os
 import re
 import shutil
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Iterable, List, Set, Tuple
+from typing import Dict, List, Set, Tuple
 
 import markdown2
 import yaml
@@ -15,6 +16,8 @@ from rss import write_feed
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
+
+EXCERPT_LENGTH = 250
 
 
 @dataclass(frozen=True)
@@ -36,10 +39,11 @@ class Page:
 
 @dataclass
 class Post:
+    artifact: bool
     code: str
     title: str
     date: datetime
-    tags: List[str]
+    tags: list[str]
     excerpt: str
     content_html: str
     link_path: Path  # relative path used in links
@@ -126,7 +130,7 @@ def extract_excerpt(body: str) -> str:
     Grab the first paragraph (or first block of text separated by double newlines),
     convert it to Markdown → HTML → plain text and truncate to 150 chars.
     """
-    paragraphs = [p for p in body.split("\n\n") if p.strip()]
+    paragraphs = [p for p in body.split("\n\n") if p.strip() and "#" not in p]
     if not paragraphs:
         return ""
 
@@ -136,9 +140,8 @@ def extract_excerpt(body: str) -> str:
         extras=["fenced-code-blocks", "header-ids"],
     )
     text = re.sub(r"<[^>]+>", "", html_frag).strip().replace("\n", " ")
-
-    if len(text) > 150:
-        return text[:147].rstrip() + "..."
+    if len(text) > EXCERPT_LENGTH:
+        return text[:EXCERPT_LENGTH - 3].rstrip() + "..."
 
     return text
 
@@ -226,8 +229,10 @@ def process_post(
         img_set.add(img_name)
 
     link_path = Path("posts") / f"{post_code}.html"
+    artifact = metadata.get("artifact", False)
 
     return Post(
+        artifact=artifact,
         code=post_code,
         title=title,
         date=date_obj,

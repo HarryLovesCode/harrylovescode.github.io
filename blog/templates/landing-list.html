@@ -1,16 +1,32 @@
 <div class="landing-list">
   {% for post in posts %}
+
+  {% if post.artifact %}
   <div class="landing-item">
-    <a
-      class="landing-title"
-      href="{{ post.link_path.as_posix() | replace('.html', '') }}"
-      >{{ post.title | e }}</a
-    >
+    <div class="landing-title">{{ post.title | e }}</div>
     <div class="post-meta">
-      <time datetime="{{ post.date.strftime('%Y-%m-%d') }}"
-        >{{ post.date.strftime('%b %d, %Y') }}</time
-      >
+      <div class="landing-artifact">
+        {{post.content_html}}
+      </div>
+      <div>
+        <time class="post-time" datetime="{{ post.date.strftime('%Y-%m-%d') }}">{{ post.date.strftime('%b %d, %Y')
+          }}</time>
+      </div>
     </div>
   </div>
+  {% else %}
+  <div class="landing-item">
+    <a class="landing-title" href="{{ post.link_path.as_posix() | replace('.html', '') }}">{{ post.title | e }}</a>
+    <div class="post-meta">
+      <div class="landing-artifact">
+        <p>{{post.excerpt}}</p>
+      </div>
+      <div>
+        <time class="post-time" datetime="{{ post.date.strftime('%Y-%m-%d') }}">{{ post.date.strftime('%b %d, %Y')
+          }}</time>
+      </div>
+    </div>
+  </div>
+  {%endif%}
   {% endfor %}
 </div>
