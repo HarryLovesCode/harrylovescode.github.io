@@ -10,6 +10,8 @@ Work day ends + a few hours and I give you... rm2browser? No. We will work on it
 
 Special thanks to my good buddy Sonnet-5.5 for a human usable interface. It would not have been possible (with my list of DIY priorities) until I found a few tokens in the couch cushions /s.
 
+Edit: special shoutout to [rm-appload](https://github.com/asivery/rm-appload) this was a joke how easy it was. The modding community around this is pretty wild. Not sure I would have attempted this without it.
+
 ![This Blog](./blog.jpg)
 
 ![Hackernews](./hackernews.jpg)
