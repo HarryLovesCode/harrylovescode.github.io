@@ -32,6 +32,20 @@ def filter_invalid_images(base_path: Path) -> List[str]:
     return valid
 
 
+def image_size(image_path: Path) -> tuple[int, int] | None:
+    """
+    Return (width, height) of the stored pixels, or None if unreadable.
+
+    EXIF orientation is ignored, matching what `compress_image` writes.
+    """
+    try:
+        with Image.open(image_path) as img:
+            return img.size
+    except Exception as e:
+        logger.warning("Error reading image %s: %s", image_path, e)
+        return None
+
+
 def compress_image(
     src: Path, dst: Path, quality: int = 85, max_size: int = 720
 ) -> bool:

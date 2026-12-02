@@ -1,16 +1,18 @@
 import logging
+import math
 import os
 import re
 import shutil
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
+from itertools import groupby
 from pathlib import Path
 from typing import Dict, List, Set, Tuple
 
 import markdown2
 import yaml
-from images import compress_image, filter_invalid_images
+from images import compress_image, filter_invalid_images, image_size
 from jinja2 import Template
 from rss import write_feed
 
@@ -18,6 +20,15 @@ logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
 EXCERPT_LENGTH = 250
+WORDS_PER_MINUTE = 220
+PHOTOS_PER_ROW = 3
+
+# A paragraph holding nothing but one image
+PHOTO_PARAGRAPH = r"<p><img [^>]*/></p>"
+PHOTO_RUN = re.compile(rf"{PHOTO_PARAGRAPH}(?:\s*{PHOTO_PARAGRAPH})+")
+
+# Which header nav item each static page belongs to
+PAGE_SECTIONS = {"index": "writing", "interests": "about"}
 
 
 @dataclass(frozen=True)
@@ -45,8 +56,14 @@ class Post:
     date: datetime
     tags: list[str]
     excerpt: str
-    content_html: str
+    content_html: str  # full article, used by the feed
+    body_html: str  # article without title and tags, used by the pages
+    reading_minutes: int
     link_path: Path  # relative path used in links
+
+    @property
+    def url(self) -> str:
+        return "/" + self.link_path.with_suffix("").as_posix()
 
 
 def load_template(template_path: Path) -> str:
@@ -141,7 +158,8 @@ def extract_excerpt(body: str) -> str:
     )
     text = re.sub(r"<[^>]+>", "", html_frag).strip().replace("\n", " ")
     if len(text) > EXCERPT_LENGTH:
-        return text[:EXCERPT_LENGTH - 3].rstrip() + "..."
+        clipped = text[: EXCERPT_LENGTH - 3].rsplit(" ", 1)[0]
+        return clipped.rstrip(" .,;:") + "..."
 
     return text
 
@@ -154,6 +172,51 @@ def convert_markdown(md: str) -> str:
         md,
         extras=["fenced-code-blocks", "header-ids", "mermaid"],
     )
+
+
+def strip_title(html: str) -> str:
+    """
+    Remove the first H1, which the page templates render themselves.
+    """
+    return re.sub(r"<h1[^>]*>.*?</h1>\s*", "", html, count=1, flags=re.DOTALL)
+
+
+def estimate_reading_minutes(html: str) -> int:
+    """
+    Rough reading time for rendered HTML, never less than a minute.
+    """
+    words = len(re.sub(r"<[^>]+>", "", html).split())
+    return max(1, math.ceil(words / WORDS_PER_MINUTE))
+
+
+def group_photos(html: str, post_dir: Path) -> str:
+    """
+    Lay consecutive images out as rows of equal height.
+
+    Each image grows in proportion to its aspect ratio, so nothing is cropped.
+    """
+
+    def size_image(tag: str) -> str:
+        src = re.search(r'src="([^"]+)"', tag)
+        size = image_size(post_dir / Path(src.group(1)).name) if src else None
+        if not size:
+            return tag
+        width, height = size
+        attrs = (
+            f'width="{width}" height="{height}" '
+            f'style="flex-grow: {round(100 * width / height)}"'
+        )
+        return tag.replace("<img ", f"<img {attrs} ", 1)
+
+    def build_rows(match: re.Match) -> str:
+        images = [size_image(tag) for tag in re.findall(r"<img [^>]*/>", match.group(0))]
+        rows = [
+            images[i : i + PHOTOS_PER_ROW]
+            for i in range(0, len(images), PHOTOS_PER_ROW)
+        ]
+        return "\n".join(f'<div class="photo-row">{"".join(row)}</div>' for row in rows)
+
+    return PHOTO_RUN.sub(build_rows, html)
 
 
 def process_post(
@@ -205,6 +268,16 @@ def process_post(
     # Markdown + Code helpers
     html_content = convert_markdown(body)
     # html_content = add_line_numbers(html_content)
+
+    # Fix image paths
+    html_content = html_content.replace('<img src="', '<img src="/posts/images/')
+
+    artifact = metadata.get("artifact", False)
+    body_html = strip_title(html_content)
+    reading_minutes = estimate_reading_minutes(body_html)
+    if artifact:
+        body_html = group_photos(body_html, post_dir)
+
     tag_templ_src = open(Config.base_dir / "templates" / "post-tags.html").read()
     tag_templ = Template(tag_templ_src)
 
@@ -216,9 +289,6 @@ def process_post(
         else:
             html_content = tag_html + html_content
 
-    # Fix image paths
-    html_content = html_content.replace('<img src="', '<img src="/posts/images/')
-
     for img_name in filter_invalid_images(post_dir):
         if img_name in img_set:
             continue
@@ -229,7 +299,6 @@ def process_post(
         img_set.add(img_name)
 
     link_path = Path("posts") / f"{post_code}.html"
-    artifact = metadata.get("artifact", False)
 
     return Post(
         artifact=artifact,
@@ -239,15 +308,30 @@ def process_post(
         tags=tags,
         excerpt=excerpt_text,
         content_html=html_content,
+        body_html=body_html,
+        reading_minutes=reading_minutes,
         link_path=link_path,
     )
 
 
-def render_template(template: str, content: str, pages: List[Page]) -> str:
+def render_template(
+    template: str, content: str, pages: List[Page], section: str | None = None
+) -> str:
     """
     Render a Jinja2 template using content + page nav context.
     """
-    return Template(template).render(content=content, pages=pages)
+    return Template(template).render(content=content, pages=pages, section=section)
+
+
+def build_post_content(post: Post, older: Post | None, newer: Post | None) -> str:
+    """
+    Return the HTML for a single post: details, title, body and neighbors.
+    """
+    post_template = (Config.base_dir / "templates" / "post.html").read_text(
+        encoding="utf-8"
+    )
+
+    return Template(post_template).render(post=post, older=older, newer=newer)
 
 
 def render_posts(
@@ -255,9 +339,21 @@ def render_posts(
 ) -> None:
     """
     Write each post's rendered HTML to *output_dir*.
+
+    *posts* must be sorted newest first. Artifacts are left out of the
+    older/newer links.
     """
+    articles = [post for post in posts if not post.artifact]
+
     for post in posts:
-        rendered = render_template(template, post.content_html, pages)
+        older = newer = None
+        if not post.artifact:
+            index = articles.index(post)
+            newer = articles[index - 1] if index > 0 else None
+            older = articles[index + 1] if index + 1 < len(articles) else None
+
+        content = build_post_content(post, older, newer)
+        rendered = render_template(template, content, pages)
         out_path = output_dir / f"{post.code}.html"
         out_path.write_text(rendered, encoding="utf-8")
         logging.info(f"Rendered {post.code} → {out_path.name}")
@@ -265,7 +361,9 @@ def render_posts(
 
 def build_landing_list(posts: List[Post]) -> str:
     """
-    Return the HTML snippet for the landing page list of posts.
+    Return the HTML snippet for the landing page list of posts, grouped by year.
+
+    *posts* must be sorted newest first.
     """
     if not posts:
         return ""
@@ -274,8 +372,12 @@ def build_landing_list(posts: List[Post]) -> str:
         encoding="utf-8"
     )
     template = Template(landing_template)
+    years = [
+        (year, list(group))
+        for year, group in groupby(posts, key=lambda post: post.date.year)
+    ]
 
-    return template.render(posts=posts)
+    return template.render(years=years)
 
 
 def render_pages(
@@ -297,7 +399,9 @@ def render_pages(
         if page.name == "index":
             content += landing_list
 
-        rendered_page = render_template(template, content, pages)
+        rendered_page = render_template(
+            template, content, pages, PAGE_SECTIONS.get(page.name)
+        )
         out_name = "index.html" if page.name == "index" else page.filename
         out_path = output_dir / out_name
         out_path.write_text(rendered_page, encoding="utf-8")
