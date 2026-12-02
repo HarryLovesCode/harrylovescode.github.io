@@ -1,0 +1,38 @@
+<article class="row post">
+  <div class="rail post-details">
+    <time datetime="{{ post.date.strftime('%Y-%m-%d') }}">{{ post.date.strftime('%b') }} {{ post.date.day }}, {{ post.date.year }}</time>
+    {% if post.artifact %}
+    <span class="label">artifact</span>
+    {% else %}
+    <span>{{ post.reading_minutes }} min read</span>
+    {% endif %}
+    {% if post.tags %}
+    <ul class="post-tags" aria-label="Tags">
+      {% for tag in post.tags %}
+      <li>{{ tag | e }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+
+  <div class="column {% if post.artifact %}artifact-body{% else %}prose{% endif %}">
+    <h1 class="post-title">{{ post.title | e }}</h1>
+    {{ post.body_html }}
+    {% if older or newer %}
+    <nav class="post-nav" aria-label="More posts">
+      {% if older %}
+      <a href="{{ older.url }}">
+        <span>&larr; Older</span>
+        <strong>{{ older.title | e }}</strong>
+      </a>
+      {% endif %}
+      {% if newer %}
+      <a href="{{ newer.url }}" class="newer">
+        <span>Newer &rarr;</span>
+        <strong>{{ newer.title | e }}</strong>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </div>
+</article>
