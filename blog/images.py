@@ -1,6 +1,7 @@
 from pathlib import Path
 from typing import List
 import logging
+import shutil
 
 from PIL import Image
 
@@ -51,10 +52,14 @@ def compress_image(
 ) -> bool:
     """
     Compress `src` image and write it to `dst` as WEBP.
+    GIFs are copied as they are, so they stay animated.
     Returns True on success, False on failure.
     """
     try:
         dst.parent.mkdir(parents=True, exist_ok=True)
+        if src.suffix.lower() == ".gif":
+            shutil.copy2(src, dst)
+            return True
         with Image.open(src) as img:
             rgb_im = img.convert("RGB")
             rgb_im.thumbnail((max_size, max_size))
