@@ -6,7 +6,7 @@ A blog with a custom static-site generator based on the lovely: [Carl Öst Wilke
 
 Main changes are:
 
-- Mermaid enabled
+- Mermaid diagrams, rendered with [Pele](https://github.com/obsidianmd/pele)
 - File-watching
 - Hot-reloading
 - Basic front-matter support

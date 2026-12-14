@@ -21,12 +21,11 @@ RELOAD_SCRIPT = """
           // Replace content
           oldContent.replaceWith(newContent);
 
-          if (window.mermaid && typeof renderMermaid === "function") {
+          if (window.pele && typeof renderDiagrams === "function") {
             try {
-              mermaidInitialized = false;
-              renderMermaid();
+              renderDiagrams();
             } catch (e) {
-              console.error("renderMermaid error", e);
+              console.error("renderDiagrams error", e);
             }
           }
         } else {

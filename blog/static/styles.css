@@ -550,9 +550,36 @@ pre.mermaid-pre {
   line-height: normal;
 }
 
+/* Diagrams, drawn by Pele. The variables follow the site's light and dark colors. */
 .mermaid {
-  display: flex;
-  justify-content: center;
+  --pele-bg: var(--background-color);
+  --pele-fg: var(--heading-color);
+  --pele-muted: var(--muted-color);
+  --pele-line: var(--muted-color);
+  --pele-surface: var(--code-background-color);
+  --pele-surface-alt: var(--line-color);
+  --pele-border: var(--muted-color);
+  --pele-accent: var(--accent-color);
+  --pele-font: var(--font-sans);
+  --pele-font-mono: var(--font-mono);
+  --pele-zoom-top: auto;
+  --pele-zoom-right: 0;
+  --pele-zoom-bottom: 0;
+}
+
+.mermaid > svg {
+  display: block;
+  margin-inline: auto;
+}
+
+/* A diagram shrunk to fit gets zoom buttons, placed below it. Only the height may change
+   here: Pele redraws on a change of width, which can remove the buttons again. */
+.mermaid:has(> .pele-zoom) {
+  padding-bottom: 40px;
+}
+
+.mermaid > .pele-zoom {
+  flex-direction: row !important; /* overrides Pele's inline style */
 }
 
 details {
