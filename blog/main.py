@@ -170,7 +170,7 @@ def convert_markdown(md: str) -> str:
     """
     return markdown2.markdown(
         md,
-        extras=["fenced-code-blocks", "header-ids", "mermaid"],
+        extras=["fenced-code-blocks", "header-ids", "mermaid", "tables"],
     )
 
 
