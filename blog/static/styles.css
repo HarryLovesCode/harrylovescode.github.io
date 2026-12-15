@@ -378,9 +378,20 @@ video {
   padding-top: 56px;
 }
 
+/* The date and details sit in one line above the title, so the content
+   gets the full width of the page. */
 .post-details {
-  padding-top: 8px;
-  line-height: 1.9;
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 16px;
+  line-height: 1.6;
+}
+
+.post-details time,
+.post-details span {
+  display: inline;
 }
 
 .post-details time {
@@ -389,7 +400,10 @@ video {
 }
 
 .post-tags {
-  margin: 16px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -649,19 +663,10 @@ details pre {
     flex-basis: 100%;
   }
 
-  .entry .rail,
-  .post-details {
+  .entry .rail {
     display: flex;
     flex-wrap: wrap;
     column-gap: 16px;
-  }
-
-  .post-tags {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 12px;
-    width: 100%;
-    margin: 0;
   }
 
   .post-title,
