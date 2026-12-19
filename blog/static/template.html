@@ -23,6 +23,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="{{ meta.url }}" />
   <title>{{ meta.page_title | e }}</title>
+  {% if meta.json_ld %}
+  <script type="application/ld+json">{{ meta.json_ld }}</script>
+  {% endif %}
   <link rel="preload" href="/fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
