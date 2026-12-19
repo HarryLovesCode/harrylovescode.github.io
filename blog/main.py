@@ -32,6 +32,35 @@ PHOTO_RUN = re.compile(rf"{PHOTO_PARAGRAPH}(?:\s*{PHOTO_PARAGRAPH})+")
 # Which header nav item each static page belongs to
 PAGE_SECTIONS = {"index": "writing", "interests": "about"}
 
+# Files beside a post's index.md that are published as they are
+POST_ASSET_SUFFIXES = {".js", ".css"}
+
+# A custom element's name always holds a hyphen, e.g. <demo-specimen>
+CUSTOM_ELEMENT = r"[a-z][a-z0-9]*-[a-z0-9-]*"
+
+
+class BlogMarkdown(markdown2.Markdown):
+    """
+    Markdown that treats custom elements as block HTML.
+
+    markdown2 only passes a fixed list of block tags through untouched, so
+    `<demo-specimen>` would otherwise be wrapped in a paragraph.
+    """
+
+    _strict_tag_block_re = re.compile(
+        markdown2.Markdown._strict_tag_block_re.pattern.replace(
+            "<(", f"<({CUSTOM_ELEMENT}|", 1
+        ),
+        re.X | re.M,
+    )
+    _liberal_tag_block_re = re.compile(
+        markdown2.Markdown._liberal_tag_block_re.pattern.replace(
+            "<(", f"<({CUSTOM_ELEMENT}|", 1
+        ),
+        re.X | re.M,
+    )
+
+
 SITE_NAME = "Harry's Blog"
 SITE_DESCRIPTION = "Notes and essays by Harry"
 SITE_OG_IMAGE = "og/site.png"
@@ -216,10 +245,9 @@ def convert_markdown(md: str) -> str:
     """
     Render Markdown to HTML with the required extras.
     """
-    return markdown2.markdown(
-        md,
+    return BlogMarkdown(
         extras=["fenced-code-blocks", "header-ids", "mermaid", "tables"],
-    )
+    ).convert(md)
 
 
 def strip_title(html: str) -> str:
@@ -345,6 +373,15 @@ def process_post(
         dst_path.parent.mkdir(parents=True, exist_ok=True)
         compress_image(src_path, dst_path, quality=85)
         img_set.add(img_name)
+
+    # Scripts and styles go to their own folder, served at
+    # /posts/assets/<post_code>/<name>. A folder named after the post would
+    # shadow the post's own URL.
+    assets_dir = output_images_dir.parent / "assets" / post_code
+    for asset in post_dir.iterdir():
+        if asset.is_file() and asset.suffix.lower() in POST_ASSET_SUFFIXES:
+            assets_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(asset, assets_dir / asset.name)
 
     link_path = Path("posts") / f"{post_code}.html"
 

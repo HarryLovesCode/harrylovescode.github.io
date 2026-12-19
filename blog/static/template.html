@@ -22,11 +22,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="{{ meta.url }}" />
   <title>{{ meta.page_title | e }}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap"
-    rel="stylesheet">
+  <link rel="preload" href="/fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js"
     integrity="sha512-5TKaYvhenABhlGIKSxAWLFJBZCSQw7HTV7aL1dJcBokM/+3PNtfgJFlv8E6Us/B1VMlQ4u8sPzjudL9TEQ06ww=="
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -36,6 +34,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="alternate" type="application/atom+xml" title="Harry's Blog" href="/rss.xml" />
   <link rel="stylesheet" href="/styles.css" />
+  <script src="/specimen.js"></script>
 </head>
 
 <body>
