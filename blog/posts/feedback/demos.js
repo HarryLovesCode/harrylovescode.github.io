@@ -3225,7 +3225,7 @@ class FeedbackRoute extends HTMLElement {
           display: inline-flex;
           align-items: center;
           height: 28px;
-          padding: 0 11px;
+          padding: 0 9px;
           border: 0;
           border-radius: 6px;
           background: none;
@@ -3250,22 +3250,23 @@ class FeedbackRoute extends HTMLElement {
           background: color-mix(in oklab, currentColor 10%, transparent);
         }
 
-        /* Which route auto mode is on right now, in the left padding so the
-           label stays centered */
+        /* Which route auto mode is on right now: a short bar under the label */
         i {
           position: absolute;
-          top: calc(50% - 2px);
-          left: 3px;
-          width: 4px;
-          height: 4px;
-          border-radius: 50%;
+          bottom: 3px;
+          left: calc(50% - 7px);
+          width: 14px;
+          height: 2px;
+          border-radius: 1px;
           background: var(--accent-color, #1d4ed8);
           opacity: 0;
-          transition: opacity 0.3s;
+          transform: scaleX(0.4);
+          transition: opacity 0.3s, transform 0.3s ${GLIDE};
         }
 
         button.live i {
           opacity: 1;
+          transform: none;
         }
       </style>
       ${FLOW_ROUTES.map(
