@@ -3221,11 +3221,11 @@ class FeedbackRoute extends HTMLElement {
         }
 
         button {
+          position: relative;
           display: inline-flex;
           align-items: center;
-          gap: 6px;
           height: 28px;
-          padding: 0 9px;
+          padding: 0 11px;
           border: 0;
           border-radius: 6px;
           background: none;
@@ -3250,11 +3250,14 @@ class FeedbackRoute extends HTMLElement {
           background: color-mix(in oklab, currentColor 10%, transparent);
         }
 
-        /* Which route auto mode is on right now */
+        /* Which route auto mode is on right now, in the left padding so the
+           label stays centered */
         i {
-          width: 5px;
-          height: 5px;
-          margin-left: -2px;
+          position: absolute;
+          top: calc(50% - 2px);
+          left: 3px;
+          width: 4px;
+          height: 4px;
           border-radius: 50%;
           background: var(--accent-color, #1d4ed8);
           opacity: 0;
