@@ -1,3 +1,4 @@
+import html
 import logging
 import math
 import os
@@ -14,7 +15,8 @@ import markdown2
 import yaml
 from images import compress_image, filter_invalid_images, image_size
 from jinja2 import Template
-from rss import write_feed
+from og import render_card
+from rss import SITE_URL, write_feed
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
@@ -30,6 +32,10 @@ PHOTO_RUN = re.compile(rf"{PHOTO_PARAGRAPH}(?:\s*{PHOTO_PARAGRAPH})+")
 # Which header nav item each static page belongs to
 PAGE_SECTIONS = {"index": "writing", "interests": "about"}
 
+SITE_NAME = "Harry's Blog"
+SITE_DESCRIPTION = "Notes and essays by Harry"
+SITE_OG_IMAGE = "og/site.png"
+
 
 @dataclass(frozen=True)
 class Config:
@@ -39,6 +45,32 @@ class Config:
     output_dir: Path = base_dir / "build"
     template_path: Path = base_dir / "static" / "template.html"
     static_dir: Path = base_dir / "static"
+
+
+@dataclass(frozen=True)
+class Meta:
+    """
+    What a page tells search engines and link previews about itself.
+    """
+
+    title: str
+    description: str
+    path: str  # e.g. '/posts/initial-commit'
+    image_path: str = SITE_OG_IMAGE  # relative to the site root
+    type: str = "website"
+    published: str | None = None
+
+    @property
+    def url(self) -> str:
+        return SITE_URL + self.path
+
+    @property
+    def image(self) -> str:
+        return f"{SITE_URL}/{self.image_path}"
+
+    @property
+    def page_title(self) -> str:
+        return self.title if self.title == SITE_NAME else f"{self.title} · {SITE_NAME}"
 
 
 @dataclass(frozen=True)
@@ -64,6 +96,22 @@ class Post:
     @property
     def url(self) -> str:
         return "/" + self.link_path.with_suffix("").as_posix()
+
+    @property
+    def og_image_path(self) -> str:
+        return f"og/posts/{self.code}.png"
+
+    @property
+    def meta(self) -> Meta:
+        return Meta(
+            title=self.title,
+            # The excerpt holds entities from markdown2; the template escapes again
+            description=html.unescape(self.excerpt) or SITE_DESCRIPTION,
+            path=self.url,
+            image_path=self.og_image_path,
+            type="article",
+            published=self.date.strftime("%Y-%m-%d"),
+        )
 
 
 def load_template(template_path: Path) -> str:
@@ -315,12 +363,18 @@ def process_post(
 
 
 def render_template(
-    template: str, content: str, pages: List[Page], section: str | None = None
+    template: str,
+    content: str,
+    pages: List[Page],
+    meta: Meta,
+    section: str | None = None,
 ) -> str:
     """
     Render a Jinja2 template using content + page nav context.
     """
-    return Template(template).render(content=content, pages=pages, section=section)
+    return Template(template).render(
+        content=content, pages=pages, meta=meta, section=section
+    )
 
 
 def build_post_content(post: Post, older: Post | None, newer: Post | None) -> str:
@@ -353,7 +407,7 @@ def render_posts(
             older = articles[index + 1] if index + 1 < len(articles) else None
 
         content = build_post_content(post, older, newer)
-        rendered = render_template(template, content, pages)
+        rendered = render_template(template, content, pages, post.meta)
         out_path = output_dir / f"{post.code}.html"
         out_path.write_text(rendered, encoding="utf-8")
         logging.info(f"Rendered {post.code} → {out_path.name}")
@@ -399,13 +453,35 @@ def render_pages(
         if page.name == "index":
             content += landing_list
 
+        if page.name == "index":
+            meta = Meta(title=SITE_NAME, description=SITE_DESCRIPTION, path="/")
+        else:
+            meta = Meta(
+                title=page.display_name,
+                description=SITE_DESCRIPTION,
+                path=f"/{page.name}",
+            )
         rendered_page = render_template(
-            template, content, pages, PAGE_SECTIONS.get(page.name)
+            template, content, pages, meta, PAGE_SECTIONS.get(page.name)
         )
         out_name = "index.html" if page.name == "index" else page.filename
         out_path = output_dir / out_name
         out_path.write_text(rendered_page, encoding="utf-8")
         logging.info(f"Rendered {out_name}")
+
+
+def render_og_images(posts: List[Post], output_dir: Path) -> None:
+    """
+    Draw the link-preview card for the site and for each post.
+    """
+    site_host = SITE_URL.removeprefix("https://")
+    render_card(SITE_DESCRIPTION, site_host, output_dir / SITE_OG_IMAGE)
+
+    for post in posts:
+        details = f"{post.date.strftime('%b')} {post.date.day}, {post.date.year}"
+        if not post.artifact:
+            details += f" · {post.reading_minutes} min read"
+        render_card(post.title, details, output_dir / post.og_image_path, post.tags)
 
 
 def copy_static(static_dir: Path, output_dir: Path) -> None:
@@ -453,6 +529,7 @@ def ssg() -> None:
     render_posts(posts, template, pages, config.output_dir / "posts")
     render_pages(pages, posts, template, config.output_dir)
     write_feed(posts, config.output_dir)
+    render_og_images(posts, config.output_dir)
     copy_static(config.static_dir, config.output_dir)
 
 

@@ -4,14 +4,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Notes and essays by Harry" />
+  <meta name="description" content="{{ meta.description | e }}" />
   <meta name="theme-color" content="#16191d" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta property="og:title" content="Harry's Blog" />
-  <meta property="og:description" content="Notes and essays by Harry" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="canonical" href="/" />
-  <title>Harry's Blog</title>
+  <meta property="og:site_name" content="Harry's Blog" />
+  <meta property="og:type" content="{{ meta.type }}" />
+  <meta property="og:title" content="{{ meta.title | e }}" />
+  <meta property="og:description" content="{{ meta.description | e }}" />
+  <meta property="og:url" content="{{ meta.url }}" />
+  <meta property="og:image" content="{{ meta.image }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ meta.title | e }}" />
+  {% if meta.published %}
+  <meta property="article:published_time" content="{{ meta.published }}" />
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="{{ meta.url }}" />
+  <title>{{ meta.page_title | e }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
