@@ -1,8 +1,155 @@
+/*
+ * IBM Plex, served from /fonts (Latin subset; SIL Open Font License 1.1).
+ * Plex Sans is a variable font: one file covers every weight in use. The
+ * files every page needs are preloaded in template.html.
+ */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/IBMPlexSans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/IBMPlexSans-Italic.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/*
+ * If Plex isn't ready by the first paint, the page draws in a fallback font. These faces scale local fonts (Arial, Menlo,
+ * Consolas) to Plex's widths and line metrics, so lines wrap the same way
+ * before and after the swap and the page doesn't shift. size-adjust values
+ * were measured against the text of the existing posts, as rendered.
+ */
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 100.95%;
+  ascent-override: 101.54%;
+  descent-override: 27.24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 500;
+  font-style: normal;
+  size-adjust: 102.84%;
+  ascent-override: 99.67%;
+  descent-override: 26.74%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 700;
+  font-style: normal;
+  size-adjust: 96.90%;
+  ascent-override: 105.78%;
+  descent-override: 28.38%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local("Arial Italic"), local("Arial-ItalicMT");
+  font-weight: 400;
+  font-style: italic;
+  size-adjust: 98.97%;
+  ascent-override: 103.57%;
+  descent-override: 27.79%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono Menlo";
+  src: local("Menlo Regular"), local("Menlo-Regular"), local("Menlo");
+  font-weight: 400 500;
+  font-style: normal;
+  size-adjust: 99.66%;
+  ascent-override: 102.85%;
+  descent-override: 27.59%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono Menlo";
+  src: local("Menlo Bold"), local("Menlo-Bold");
+  font-weight: 600 700;
+  font-style: normal;
+  size-adjust: 99.66%;
+  ascent-override: 102.85%;
+  descent-override: 27.59%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono Consolas";
+  src: local("Consolas");
+  font-weight: 400 500;
+  font-style: normal;
+  size-adjust: 109.13%;
+  ascent-override: 93.92%;
+  descent-override: 25.20%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono Consolas";
+  src: local("Consolas Bold"), local("Consolas-Bold");
+  font-weight: 600 700;
+  font-style: normal;
+  size-adjust: 109.13%;
+  ascent-override: 93.92%;
+  descent-override: 25.20%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light dark;
 
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Mono Menlo", "IBM Plex Mono Consolas", ui-monospace, "SF Mono", Menlo, monospace;
 
   --background-color: #fff;
   --heading-color: #16191d;
