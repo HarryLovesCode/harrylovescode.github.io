@@ -1,4 +1,5 @@
 import html
+import json
 import logging
 import math
 import os
@@ -63,6 +64,13 @@ class BlogMarkdown(markdown2.Markdown):
 
 SITE_NAME = "Harry's Blog"
 SITE_DESCRIPTION = "Notes and essays by Harry"
+AUTHOR_NAME = "Harry"
+PAGE_DESCRIPTIONS = {
+    "interests": (
+        "About Harry, a full-stack engineer working in Python and TypeScript, "
+        "with interests in AI, developer tooling, data and self-hosting."
+    ),
+}
 SITE_OG_IMAGE = "og/site.png"
 
 
@@ -101,6 +109,26 @@ class Meta:
     def page_title(self) -> str:
         return self.title if self.title == SITE_NAME else f"{self.title} · {SITE_NAME}"
 
+    @property
+    def json_ld(self) -> str | None:
+        """
+        schema.org description of a post, ready to embed in a <script> tag.
+        """
+        if self.type != "article":
+            return None
+        data = {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": self.title,
+            "description": self.description,
+            "datePublished": self.published,
+            "image": self.image,
+            "url": self.url,
+            "author": {"@type": "Person", "name": AUTHOR_NAME, "url": SITE_URL},
+        }
+        # "<" is escaped so that no value can close the script tag
+        return json.dumps(data).replace("<", "\\u003c")
+
 
 @dataclass(frozen=True)
 class Page:
@@ -120,6 +148,7 @@ class Post:
     content_html: str  # full article, used by the feed
     body_html: str  # article without title and tags, used by the pages
     reading_minutes: int
+    description: str | None  # front-matter override of the excerpt
     link_path: Path  # relative path used in links
 
     @property
@@ -135,7 +164,9 @@ class Post:
         return Meta(
             title=self.title,
             # The excerpt holds entities from markdown2; the template escapes again
-            description=html.unescape(self.excerpt) or SITE_DESCRIPTION,
+            description=self.description
+            or html.unescape(self.excerpt)
+            or SITE_DESCRIPTION,
             path=self.url,
             image_path=self.og_image_path,
             type="article",
@@ -395,6 +426,7 @@ def process_post(
         content_html=html_content,
         body_html=body_html,
         reading_minutes=reading_minutes,
+        description=metadata.get("description"),
         link_path=link_path,
     )
 
@@ -495,7 +527,7 @@ def render_pages(
         else:
             meta = Meta(
                 title=page.display_name,
-                description=SITE_DESCRIPTION,
+                description=PAGE_DESCRIPTIONS.get(page.name, SITE_DESCRIPTION),
                 path=f"/{page.name}",
             )
         rendered_page = render_template(
@@ -521,11 +553,36 @@ def render_og_images(posts: List[Post], output_dir: Path) -> None:
         render_card(post.title, details, output_dir / post.og_image_path, post.tags)
 
 
+def write_sitemap(pages: List[Page], posts: List[Post], output_dir: Path) -> None:
+    """
+    List every page's canonical URL in sitemap.xml.
+    """
+    entries = [
+        (SITE_URL + ("/" if page.name == "index" else f"/{page.name}"), None)
+        for page in pages
+    ]
+    entries += [(post.meta.url, post.meta.published) for post in posts]
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for url, lastmod in entries:
+        modified = f"<lastmod>{lastmod}</lastmod>" if lastmod else ""
+        lines.append(f"  <url><loc>{html.escape(url)}</loc>{modified}</url>")
+    lines.append("</urlset>")
+
+    (output_dir / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def copy_static(static_dir: Path, output_dir: Path) -> None:
     """
     Copy all files (and sub-directories) from *static_dir* to *output_dir*.
     """
     for item in static_dir.iterdir():
+        # The page template is a build input, not a page
+        if item == Config.template_path:
+            continue
         dest = output_dir / item.name
         if item.is_file():
             shutil.copy2(item, dest)
@@ -566,6 +623,7 @@ def ssg() -> None:
     render_posts(posts, template, pages, config.output_dir / "posts")
     render_pages(pages, posts, template, config.output_dir)
     write_feed(posts, config.output_dir)
+    write_sitemap(pages, posts, config.output_dir)
     render_og_images(posts, config.output_dir)
     copy_static(config.static_dir, config.output_dir)
 
