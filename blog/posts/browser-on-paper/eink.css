@@ -1,0 +1,115 @@
+/*
+ * Turns this one post into an e-ink page: the site's own colours, swapped for
+ * ink and paper. Dark mode is the browser's "Invert colours". Layout, type and
+ * everything else stay the site's.
+ */
+:root {
+  color-scheme: light;
+  --ground: #e3e4e0;
+  --ground-raised: #d3d4cf;
+  --line: #a9aaa5;
+  --bone: #1b1b1a;
+  --text: #2e2e2c;
+  --muted: #555652;
+  --born: #6b6c67;
+  --dying: #1b1b1a;
+  --line-color: #1b1b1a;
+}
+
+/* The sculpture draws in the site's colours; here it only gets ink. */
+.banner canvas {
+  filter: grayscale(1) invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ground: #1d1d1c;
+    --ground-raised: #2a2a28;
+    --line: #5b5c58;
+    --bone: #e3e4e0;
+    --text: #cbccc7;
+    --muted: #a0a19c;
+    --born: #a0a19c;
+    --dying: #e3e4e0;
+    --line-color: #a0a19c;
+  }
+
+  .banner canvas {
+    filter: grayscale(1);
+  }
+}
+
+::selection {
+  background: var(--bone);
+  color: var(--ground);
+}
+
+.prose pre {
+  background: var(--ground-raised);
+}
+
+.prose > .mermaid-pre {
+  background: none;
+}
+
+.codehilite :is(.k, .kt, .kr) {
+  font-weight: 700;
+}
+
+.prose img {
+  filter: grayscale(1);
+}
+
+/* The paragraph markdown wraps around this stylesheet's own <link> */
+.prose p:has(> link:only-child) {
+  display: none;
+}
+
+/* The demos' size before their script arrives, so the page doesn't jump */
+eink-waveforms,
+eink-scroll,
+eink-damage,
+eink-restless {
+  display: block;
+  width: 100%;
+  min-height: 484px;
+}
+
+@media (max-width: 600px) {
+  eink-waveforms,
+  eink-scroll,
+  eink-damage,
+  eink-restless {
+    min-height: 760px;
+  }
+}
+
+eink-refresh {
+  display: block;
+  min-height: 44px;
+}
+
+/* What the last page left behind. <eink-refresh> adds it and clears it. */
+.eink-ghost {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  padding: 18vh 6vw;
+  color: var(--bone);
+  font-size: clamp(42px, 8vw, 112px);
+  font-weight: 740;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+}
+
+.eink-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
