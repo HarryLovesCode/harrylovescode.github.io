@@ -3,6 +3,7 @@ date: 12-19-2026
 tags:
   - Web
   - AI
+word: FEEDBACK
 ---
 
 # The Feedback Loop - A different meaning of "Responsive Design"

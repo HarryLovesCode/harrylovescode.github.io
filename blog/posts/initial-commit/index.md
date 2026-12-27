@@ -1,5 +1,7 @@
 ---
 date: 1-1-2025
+word: COMMIT
+teaser: 'So here we go, hopefully this blog doesn''t end the same way the others have.'
 ---
 
 # Initial Commit

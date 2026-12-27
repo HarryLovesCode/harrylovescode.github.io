@@ -2,6 +2,8 @@
 date: 3-24-2026
 tags:
   - Update
+word: HOME
+teaser: 'Life has been busy. In one year, I got married and bought my first home.'
 ---
 
 # A Little Update

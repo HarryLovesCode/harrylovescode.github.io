@@ -3,6 +3,7 @@ date: 12-8-2026
 tags:
   - Update
   - Web
+word: BSIZE
 ---
 
 # Starting Something: bsize

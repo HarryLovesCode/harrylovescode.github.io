@@ -9,20 +9,23 @@ from PIL import Image, ImageDraw, ImageFont
 
 logger = logging.getLogger(__name__)
 
-FONTS_DIR = Path(__file__).parent.resolve() / "fonts"
-SANS_BOLD = FONTS_DIR / "IBMPlexSans-Bold.ttf"
-MONO = FONTS_DIR / "IBMPlexMono-Regular.ttf"
+# The site's own variable font; Pillow reads WOFF2
+SANS = (
+    Path(__file__).parent.resolve()
+    / "static/fonts/atkinson-hyperlegible-next-latin.woff2"
+)
+TITLE_WEIGHT, SMALL_WEIGHT = 740, 500
 
 WIDTH, HEIGHT = 1200, 630
 PADDING = 80
 ACCENT_WIDTH = 12
 
-# The site's dark theme, from styles.css
-BACKGROUND = "#16191d"
-HEADING = "#f0f2f4"
-MUTED = "#98a1ad"
-LINE = "#2f353d"
-ACCENT = "#93b4ff"
+# The site's colours, from styles.css
+BACKGROUND = "#0b1236"
+HEADING = "#f4f0e4"
+MUTED = "#a9b0cf"
+LINE = "#2b3568"
+ACCENT = "#ff5f3d"
 
 TITLE_SIZES = (76, 68, 60, 54, 48)
 TITLE_MAX_LINES = 4
@@ -30,14 +33,16 @@ TITLE_LINE_HEIGHT = 1.18
 SMALL_SIZE = 28
 
 
-def _font(path: Path, size: int) -> ImageFont.FreeTypeFont:
+def _font(weight: int, size: int) -> ImageFont.FreeTypeFont:
     """
-    Load *path* at *size*, falling back to Pillow's own font if it can't be read.
+    Load the font at *weight* and *size*, or Pillow's own if it can't be read.
     """
     try:
-        return ImageFont.truetype(path, size)
+        font = ImageFont.truetype(SANS, size)
+        font.set_variation_by_axes([weight])
+        return font
     except OSError as e:
-        logger.warning("Can't load font %s (%s), using the default", path.name, e)
+        logger.warning("Can't load font %s (%s), using the default", SANS.name, e)
         return ImageFont.load_default(size)
 
 
@@ -60,7 +65,7 @@ def _fit_title(text: str, width: int) -> tuple[ImageFont.FreeTypeFont, list[str]
     Pick the largest title size that fits, clipping the last line if none do.
     """
     for size in TITLE_SIZES:
-        font = _font(SANS_BOLD, size)
+        font = _font(TITLE_WEIGHT, size)
         lines = _wrap(text, font, width)
         if len(lines) <= TITLE_MAX_LINES:
             return font, lines
@@ -79,7 +84,7 @@ def render_card(title: str, footer: str, out_path: Path, tags: list[str] = ()) -
     """
     image = Image.new("RGB", (WIDTH, HEIGHT), BACKGROUND)
     draw = ImageDraw.Draw(image)
-    small = _font(MONO, SMALL_SIZE)
+    small = _font(SMALL_WEIGHT, SMALL_SIZE)
     text_width = WIDTH - 2 * PADDING
 
     draw.rectangle((0, 0, ACCENT_WIDTH - 1, HEIGHT), fill=ACCENT)

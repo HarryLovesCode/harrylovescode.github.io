@@ -1,80 +1,42 @@
-<section class="row intro about">
-  <div class="rail">
-    <img class="mark" src="/android-chrome-192x192.png" width="72" height="72"
-      alt="Silhouette of an ape facing a monolith">
+{# Shown on the homepage, and at /interests by itself. #}
+{% set alone = section == "interests" %}
+{% set level = "h1" if alone else "h2" %}
+{% if alone %}<main id="content">{% endif %}
+
+<section class="about" id="interests" aria-labelledby="hello">
+  <{{ level }} id="hello">Hello, my name is Harry. I am a full-stack engineer by trade with passion for tech both code and non-code.</{{ level }}>
+  <div class="about-text">
+    <p>The majority of my time currently is spent with Python and TypeScript, but I am looking for an opportunity to get back into Golang and work with Zig. Despite being classically trained, and self-taught, a Software Engineer, I have a vast interest in a wide array of other topics.</p>
+    <p>Nowadays, I rarely publish FOSS tools I build, but I am trying to get back into it with very focused and tailored solutions that attempt to solve, or better understand the issues I face day-to-day. A lot of my workdays tend to be filled with highly complex &amp; robust solutions, so in my free-time, I prefer the back-to-basics and KISS philosophies.</p>
   </div>
-  <div class="column">
-    <h1>Welcome</h1>
-    <p>
-      Hello, my name is Harry. I am a full-stack engineer by trade with passion
-      for tech both code and non-code. The majority of my time currently is
-      spent with Python and TypeScript, but I am looking for an opportunity to
-      get back into Golang and work with Zig. Despite being classically trained,
-      and self-taught, a Software Engineer, I have a vast interest in a wide
-      array of other topics.
-    </p>
-    <p>
-      Nowadays, I rarely publish FOSS tools I build, but I am trying to get back
-      into it with very focused and tailored solutions that attempt to solve, or
-      better understand the issues I face day-to-day. A lot of my workdays tend
-      to be filled with highly complex &amp; robust solutions, so in my
-      free-time, I prefer the back-to-basics and KISS philosophies.
-    </p>
-  </div>
+  <dl class="interests">
+    <div>
+      <dt>AI &amp; ML</dt>
+      <dd>Generative AI, self-hosted models, and machine learning from scratch. From neural networks to agentic frameworks, I prefer to build my own minimal and hyperspecific tooling to have maximum control.</dd>
+    </div>
+    <div>
+      <dt>Tool &amp; Test Driven Development</dt>
+      <dd>Creating focused, maintainable tooling that enable developers to work faster and safer. I advocate for tooling first, rather than later which I frequently refer to as the "fly-wheel" effect.</dd>
+    </div>
+    <div>
+      <dt>Data</dt>
+      <dd>Synthetic data generation for NLP, computer vision, and OCR. Creating robust datasets from scratch. In some cases, this builds on my passion for 3D rendering.</dd>
+    </div>
+    <div>
+      <dt>DevOps &amp; Infrastructure</dt>
+      <dd>Orchestration, Proxmox, Docker, Kubernetes, reverse proxies, and self-hosted DevOps pipelines. I am a part-time sysadmin with my own dedicated 18U cluster.</dd>
+    </div>
+    <div>
+      <dt>Web &amp; Frontend</dt>
+      <dd>Static site generation, lightweight frameworks like HTMX and Svelte—the alternatives to the mainstream. While I still work with Next.js and a bit of Angular in the office, I tend to only introduce them when necessary.</dd>
+    </div>
+    <div>
+      <dt>Systems Programming</dt>
+      <dd>Niche languages, rewrites in Rust (a bit cliche, I know), performance optimization, and language design exploration. From building my own bundlers to late nights with Rust and Go, I love a break to get low-level.</dd>
+    </div>
+  </dl>
 </section>
-
-<h2 class="section-heading">Interests &amp; Expertise</h2>
-
-<section class="interest">
-  <h3>AI &amp; ML</h3>
-  <p>
-    Generative AI, self-hosted models, and machine learning from scratch. From
-    neural networks to agentic frameworks, I prefer to build my own minimal and
-    hyperspecific tooling to have maximum control.
-  </p>
-</section>
-
-<section class="interest">
-  <h3>Tool &amp; Test Driven Development</h3>
-  <p>
-    Creating focused, maintainable tooling that enable developers to work faster
-    and safer. I advocate for tooling first, rather than later which I
-    frequently refer to as the "fly-wheel" effect.
-  </p>
-</section>
-
-<section class="interest">
-  <h3>Data</h3>
-  <p>
-    Synthetic data generation for NLP, computer vision, and OCR. Creating robust
-    datasets from scratch. In some cases, this builds on my passion for 3D
-    rendering.
-  </p>
-</section>
-
-<section class="interest">
-  <h3>DevOps &amp; Infrastructure</h3>
-  <p>
-    Orchestration, Proxmox, Docker, Kubernetes, reverse proxies, and
-    self-hosted DevOps pipelines. I am a part-time sysadmin with my own
-    dedicated 18U cluster.
-  </p>
-</section>
-
-<section class="interest">
-  <h3>Web &amp; Frontend</h3>
-  <p>
-    Static site generation, lightweight frameworks like HTMX and Svelte—the
-    alternatives to the mainstream. While I still work with Next.js and a bit of
-    Angular in the office, I tend to only introduce them when necessary.
-  </p>
-</section>
-
-<section class="interest">
-  <h3>Systems Programming</h3>
-  <p>
-    Niche languages, rewrites in Rust (a bit cliche, I know), performance
-    optimization, and language design exploration. From building my own bundlers
-    to late nights with Rust and Go, I love a break to get low-level.
-  </p>
-</section>
+{% if alone %}
+</main>
+{% include "farewell.html" %}
+{% endif %}

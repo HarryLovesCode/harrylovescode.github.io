@@ -3,6 +3,7 @@ date: 12-15-2026
 tags:
   - Update
   - Web
+word: EMDASH
 ---
 
 # Free as in beer, part 2 - EmDash.

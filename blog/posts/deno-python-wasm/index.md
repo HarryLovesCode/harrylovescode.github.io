@@ -5,6 +5,8 @@ tags:
   - AI
   - Deno
   - TS
+word: DENO
+teaser: 'I''m not sure I could sleep at night if an fully autonomous agent is rushing around with a fully-fledged Python environment.'
 ---
 
 # Quick and dirty semi-safe environments with Deno + Wasm

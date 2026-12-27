@@ -1,38 +1,52 @@
-<article class="row post">
-  <div class="rail post-details">
-    <time datetime="{{ post.date.strftime('%Y-%m-%d') }}">{{ post.date.strftime('%b') }} {{ post.date.day }}, {{ post.date.year }}</time>
-    {% if post.artifact %}
-    <span class="label">artifact</span>
-    {% else %}
-    <span>{{ post.reading_minutes }} min read</span>
-    {% endif %}
-    {% if post.tags %}
-    <ul class="post-tags" aria-label="Tags">
-      {% for tag in post.tags %}
-      <li>{{ tag | e }}</li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-  </div>
+<div class="banner" data-word="{{ post.word }}"></div>
 
-  <div class="column {% if post.artifact %}artifact-body{% else %}prose{% endif %}">
-    <h1 class="post-title">{{ post.title | e }}</h1>
-    {{ post.body_html }}
-    {% if older or newer %}
-    <nav class="post-nav" aria-label="More posts">
-      {% if older %}
-      <a href="{{ older.url }}">
-        <span>&larr; Older</span>
-        <strong>{{ older.title | e }}</strong>
-      </a>
+<main class="article" id="content">
+  <article class="prose">
+    <header class="article-head">
+      <h1>{{ post.name | e }}</h1>
+      {% if post.subtitle %}
+      <p class="subtitle">{{ post.subtitle | e }}</p>
       {% endif %}
-      {% if newer %}
-      <a href="{{ newer.url }}" class="newer">
-        <span>Newer &rarr;</span>
-        <strong>{{ newer.title | e }}</strong>
-      </a>
-      {% endif %}
-    </nav>
-    {% endif %}
-  </div>
-</article>
+      <p class="meta">
+        <time datetime="{{ post.date.strftime('%Y-%m-%d') }}">{{ post.date.strftime('%b') }} {{ post.date.day }}, {{ post.date.year }}</time>
+        {% if not post.artifact %}
+        <span>{{ post.reading_minutes }} min read</span>
+        {% endif %}
+        {% if post.tags %}
+        <span>{{ post.tags | join(", ") | e }}</span>
+        {% endif %}
+      </p>
+    </header>
+
+{{ post.body_html }}
+  </article>
+  {% if post.sections | length > 1 %}
+  <nav class="contents" aria-label="On this page">
+    <h2>On this page</h2>
+    <ol>
+      {% for id, heading in post.sections %}
+      <li><a href="#{{ id }}">{{ heading }}</a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+</main>
+
+<nav class="next" aria-label="More posts">
+  {% if older %}
+  <a class="neighbor" href="{{ older.url }}">
+    <span>Older</span>
+    <strong>{{ older.title | e }}</strong>
+  </a>
+  {% endif %}
+  {% if newer %}
+  <a class="neighbor" href="{{ newer.url }}">
+    <span>Newer</span>
+    <strong>{{ newer.title | e }}</strong>
+  </a>
+  {% endif %}
+  <p>
+    <a href="/#posts">All posts</a>
+    <a href="/rss.xml">RSS</a>
+  </p>
+</nav>
