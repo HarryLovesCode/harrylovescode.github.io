@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T18:46:52Z",
+  "title": "Design System: Harry's Blog",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Navy",
+        "canonical": "#0b1236",
+        "tonalRamp": [
+          "oklch(15% 0.032 270)",
+          "oklch(26% 0.050 270)",
+          "oklch(38% 0.064 270)",
+          "oklch(49% 0.071 270)",
+          "oklch(61% 0.071 270)",
+          "oklch(72% 0.060 270)",
+          "oklch(84% 0.039 270)",
+          "oklch(95% 0.018 270)"
+        ]
+      },
+      "ground-raised": {
+        "role": "neutral",
+        "displayName": "Raised navy",
+        "canonical": "#141d49",
+        "tonalRamp": [
+          "oklch(15% 0.037 271)",
+          "oklch(26% 0.058 271)",
+          "oklch(38% 0.074 271)",
+          "oklch(49% 0.083 271)",
+          "oklch(61% 0.083 271)",
+          "oklch(72% 0.070 271)",
+          "oklch(84% 0.045 271)",
+          "oklch(95% 0.021 271)"
+        ]
+      },
+      "code-ground": {
+        "role": "neutral",
+        "displayName": "Code navy",
+        "canonical": "#070c27",
+        "tonalRamp": [
+          "oklch(15% 0.025 271)",
+          "oklch(26% 0.039 271)",
+          "oklch(38% 0.050 271)",
+          "oklch(49% 0.056 271)",
+          "oklch(61% 0.056 271)",
+          "oklch(72% 0.047 271)",
+          "oklch(84% 0.031 271)",
+          "oklch(95% 0.014 271)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line navy",
+        "canonical": "#2b3568",
+        "tonalRamp": [
+          "oklch(15% 0.040 273)",
+          "oklch(26% 0.063 273)",
+          "oklch(38% 0.080 273)",
+          "oklch(49% 0.089 273)",
+          "oklch(61% 0.089 273)",
+          "oklch(72% 0.076 273)",
+          "oklch(84% 0.049 273)",
+          "oklch(95% 0.022 273)"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "#f4f0e4",
+        "tonalRamp": [
+          "oklch(15% 0.007 92)",
+          "oklch(26% 0.012 92)",
+          "oklch(38% 0.015 92)",
+          "oklch(49% 0.016 92)",
+          "oklch(61% 0.016 92)",
+          "oklch(72% 0.014 92)",
+          "oklch(84% 0.009 92)",
+          "oklch(95% 0.004 92)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#dedcd8",
+        "tonalRamp": [
+          "oklch(15% 0.003 85)",
+          "oklch(26% 0.004 85)",
+          "oklch(38% 0.005 85)",
+          "oklch(49% 0.006 85)",
+          "oklch(61% 0.006 85)",
+          "oklch(72% 0.005 85)",
+          "oklch(84% 0.003 85)",
+          "oklch(95% 0.001 85)"
+        ]
+      },
+      "text-on-bone": {
+        "role": "neutral",
+        "displayName": "Text on bone",
+        "canonical": "#2a3056",
+        "tonalRamp": [
+          "oklch(15% 0.031 275)",
+          "oklch(26% 0.047 275)",
+          "oklch(38% 0.061 275)",
+          "oklch(49% 0.068 275)",
+          "oklch(61% 0.068 275)",
+          "oklch(72% 0.058 275)",
+          "oklch(84% 0.037 275)",
+          "oklch(95% 0.017 275)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#a9b0cf",
+        "tonalRamp": [
+          "oklch(15% 0.020 275)",
+          "oklch(26% 0.032 275)",
+          "oklch(38% 0.041 275)",
+          "oklch(49% 0.045 275)",
+          "oklch(61% 0.045 275)",
+          "oklch(72% 0.038 275)",
+          "oklch(84% 0.025 275)",
+          "oklch(95% 0.011 275)"
+        ]
+      },
+      "born": {
+        "role": "primary",
+        "displayName": "Newborn coral",
+        "canonical": "#ff5f3d",
+        "tonalRamp": [
+          "oklch(15% 0.091 34)",
+          "oklch(26% 0.141 34)",
+          "oklch(38% 0.181 34)",
+          "oklch(49% 0.201 34)",
+          "oklch(61% 0.201 34)",
+          "oklch(72% 0.171 34)",
+          "oklch(84% 0.111 34)",
+          "oklch(95% 0.050 34)"
+        ]
+      },
+      "born-text": {
+        "role": "primary",
+        "displayName": "Coral for errors",
+        "canonical": "#ff8e74",
+        "tonalRamp": [
+          "oklch(15% 0.064 34)",
+          "oklch(26% 0.100 34)",
+          "oklch(38% 0.128 34)",
+          "oklch(49% 0.142 34)",
+          "oklch(61% 0.142 34)",
+          "oklch(72% 0.121 34)",
+          "oklch(84% 0.078 34)",
+          "oklch(95% 0.036 34)"
+        ]
+      },
+      "born-code": {
+        "role": "primary",
+        "displayName": "Coral for code strings",
+        "canonical": "#ffb09c",
+        "tonalRamp": [
+          "oklch(15% 0.044 35)",
+          "oklch(26% 0.068 35)",
+          "oklch(38% 0.088 35)",
+          "oklch(49% 0.097 35)",
+          "oklch(61% 0.097 35)",
+          "oklch(72% 0.083 35)",
+          "oklch(84% 0.054 35)",
+          "oklch(95% 0.024 35)"
+        ]
+      },
+      "dying": {
+        "role": "secondary",
+        "displayName": "Dying teal",
+        "canonical": "#7ed6c6",
+        "tonalRamp": [
+          "oklch(15% 0.040 181)",
+          "oklch(26% 0.062 181)",
+          "oklch(38% 0.080 181)",
+          "oklch(49% 0.089 181)",
+          "oklch(61% 0.089 181)",
+          "oklch(72% 0.075 181)",
+          "oklch(84% 0.049 181)",
+          "oklch(95% 0.022 181)"
+        ]
+      },
+      "bone-side": {
+        "role": "cube",
+        "displayName": "Bone cube side",
+        "canonical": "#b9b6b8",
+        "tonalRamp": [
+          "oklch(15% 0.002 337)",
+          "oklch(26% 0.003 337)",
+          "oklch(38% 0.004 337)",
+          "oklch(49% 0.004 337)",
+          "oklch(61% 0.004 337)",
+          "oklch(72% 0.004 337)",
+          "oklch(84% 0.002 337)",
+          "oklch(95% 0.001 337)"
+        ]
+      },
+      "bone-under": {
+        "role": "cube",
+        "displayName": "Bone cube underside",
+        "canonical": "#8b8a9c",
+        "tonalRamp": [
+          "oklch(15% 0.012 288)",
+          "oklch(26% 0.019 288)",
+          "oklch(38% 0.024 288)",
+          "oklch(49% 0.027 288)",
+          "oklch(61% 0.027 288)",
+          "oklch(72% 0.023 288)",
+          "oklch(84% 0.015 288)",
+          "oklch(95% 0.007 288)"
+        ]
+      },
+      "born-side": {
+        "role": "cube",
+        "displayName": "Coral cube side",
+        "canonical": "#c2412f",
+        "tonalRamp": [
+          "oklch(15% 0.076 31)",
+          "oklch(26% 0.118 31)",
+          "oklch(38% 0.151 31)",
+          "oklch(49% 0.168 31)",
+          "oklch(61% 0.168 31)",
+          "oklch(72% 0.143 31)",
+          "oklch(84% 0.092 31)",
+          "oklch(95% 0.042 31)"
+        ]
+      },
+      "born-under": {
+        "role": "cube",
+        "displayName": "Coral cube underside",
+        "canonical": "#8f2f35",
+        "tonalRamp": [
+          "oklch(15% 0.058 20)",
+          "oklch(26% 0.091 20)",
+          "oklch(38% 0.117 20)",
+          "oklch(49% 0.130 20)",
+          "oklch(61% 0.130 20)",
+          "oklch(72% 0.110 20)",
+          "oklch(84% 0.071 20)",
+          "oklch(95% 0.032 20)"
+        ]
+      },
+      "dying-side": {
+        "role": "cube",
+        "displayName": "Teal cube side",
+        "canonical": "#4b9c99",
+        "tonalRamp": [
+          "oklch(15% 0.036 192)",
+          "oklch(26% 0.056 192)",
+          "oklch(38% 0.071 192)",
+          "oklch(49% 0.079 192)",
+          "oklch(61% 0.079 192)",
+          "oklch(72% 0.067 192)",
+          "oklch(84% 0.044 192)",
+          "oklch(95% 0.020 192)"
+        ]
+      },
+      "dying-under": {
+        "role": "cube",
+        "displayName": "Teal cube underside",
+        "canonical": "#336f7c",
+        "tonalRamp": [
+          "oklch(15% 0.029 214)",
+          "oklch(26% 0.046 214)",
+          "oklch(38% 0.059 214)",
+          "oklch(49% 0.065 214)",
+          "oklch(61% 0.065 214)",
+          "oklch(72% 0.055 214)",
+          "oklch(84% 0.036 214)",
+          "oklch(95% 0.016 214)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Article titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Newest post on the homepage."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Article h2."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Article h3."
+      },
+      "post-title": {
+        "displayName": "Post title",
+        "purpose": "Post list rows from 900px."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Article text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Page default."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation and small controls."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks."
+      }
+    },
+    "shadows": [
+      {
+        "name": "field-focus",
+        "value": "0 3px 0 var(--dying)",
+        "purpose": "Solid line under the focused rule field."
+      },
+      {
+        "name": "field-invalid",
+        "value": "0 3px 0 var(--born)",
+        "purpose": "Solid line under an invalid rule field."
+      }
+    ],
+    "motion": [
+      {
+        "name": "out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Interface transitions, 0.2s to 0.4s."
+      },
+      {
+        "name": "growth",
+        "value": "min(3200ms, 900ms + 8ms per generation), progress ** 1.5",
+        "purpose": "Growing a sculpture."
+      },
+      {
+        "name": "plant-delay",
+        "value": "180ms",
+        "purpose": "Rest on a post before its word grows; 1400ms before the name returns."
+      },
+      {
+        "name": "demo-reset",
+        "value": "0.32s ease-out",
+        "purpose": "Fade in a fresh demo after Reset."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "article-small",
+        "value": "max-width: 600px"
+      },
+      {
+        "name": "home-wide",
+        "value": "min-width: 900px"
+      },
+      {
+        "name": "home-narrow-wide",
+        "value": "min-width: 900px and max-width: 1180px"
+      },
+      {
+        "name": "home-short",
+        "value": "min-width: 900px and max-height: 800px"
+      },
+      {
+        "name": "article-contents",
+        "value": "min-width: 1240px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Cube tones",
+      "kind": "custom",
+      "description": "Static key to the sculpture: settled, newborn and dying cells. The real one is a canvas drawn by js/grid.js.",
+      "html": "<svg class=\"ds-cubes\" viewBox=\"0 0 180 70\" role=\"img\" aria-label=\"Bone, coral and teal cubes\"><path fill=\"#f4f0e4\" d=\"M12 4h40v40h-40z\"/><path fill=\"#b9b6b8\" d=\"M12 4v40l-5.2 19.7v-40z\"/><path fill=\"#8b8a9c\" d=\"M12 44h40l-5.2 19.7h-40z\"/><path fill=\"#ff5f3d\" d=\"M72 4h40v40h-40z\"/><path fill=\"#c2412f\" d=\"M72 4v40l-5.2 19.7v-40z\"/><path fill=\"#8f2f35\" d=\"M72 44h40l-5.2 19.7h-40z\"/><path fill=\"#7ed6c6\" d=\"M132 4h40v40h-40z\"/><path fill=\"#4b9c99\" d=\"M132 4v40l-5.2 19.7v-40z\"/><path fill=\"#336f7c\" d=\"M132 44h40l-5.2 19.7h-40z\"/></svg>",
+      "css": ".ds-cubes{display:block;width:180px;background:var(--ground)}"
+    },
+    {
+      "name": "Site header",
+      "kind": "nav",
+      "description": "Name on the left, plain links on the right.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-name\" href=\"#\">Harry</a><nav class=\"ds-nav\"><a href=\"#\">Posts</a><a href=\"#\">Interests</a></nav></header>",
+      "css": ".ds-header{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 var(--gutter);background:var(--ground);color:var(--bone);font:600 17px/1.55 var(--sans)}.ds-header a{padding-block:10px;color:inherit;text-decoration:none}.ds-name{font-size:23px;font-weight:750}.ds-nav{display:flex;gap:32px}.ds-header a:hover,.ds-header a:active{text-decoration:underline 3px var(--born);text-underline-offset:.22em}.ds-header a:focus-visible{outline:3px solid var(--dying);outline-offset:4px}"
+    },
+    {
+      "name": "Read link",
+      "kind": "button",
+      "description": "The main action on the homepage.",
+      "html": "<a class=\"ds-read\" href=\"#\">Read it</a>",
+      "css": ".ds-read{display:inline-block;padding:6px 0;color:var(--bone);font:680 clamp(23px,1.667vw,32px)/1.3 var(--sans);text-decoration-thickness:2px;text-underline-offset:.3em;transition:text-underline-offset .25s var(--out)}.ds-read:hover,.ds-read:active{text-decoration-color:var(--born);text-underline-offset:.16em}.ds-read:focus-visible{outline:3px solid var(--dying);outline-offset:4px}",
+      "refersTo": "read-link"
+    },
+    {
+      "name": "Text button",
+      "kind": "button",
+      "description": "Small action beside a field.",
+      "html": "<button class=\"ds-textbtn\" type=\"button\">Try HighLife</button>",
+      "css": ".ds-textbtn{padding:6px 0;border:0;background:none;color:var(--bone);font:600 17px/1.4 var(--sans);text-decoration:underline 2px;text-underline-offset:.22em;cursor:pointer}.ds-textbtn:hover,.ds-textbtn:active{text-decoration-color:var(--born)}.ds-textbtn:focus-visible{outline:3px solid var(--dying);outline-offset:4px}",
+      "refersTo": "text-button"
+    },
+    {
+      "name": "Post row",
+      "kind": "custom",
+      "description": "One post in a list; the whole row is the link.",
+      "html": "<article class=\"ds-post\"><h3><a href=\"#\">Porting a full browser to the RM2</a></h3><time>Oct 20, 2026</time></article>",
+      "css": ".ds-post{position:relative;font-family:var(--sans)}.ds-post h3{margin:0;color:var(--bone);font-size:clamp(17px,1.39vw,27px);font-weight:600;line-height:1.25}.ds-post a{color:inherit;text-decoration:none;transition:color .2s var(--out)}.ds-post a::after{content:\"\";position:absolute;inset:-9px -14px}.ds-post:hover a,.ds-post a:active{color:var(--born)}.ds-post a:focus-visible{outline:none}.ds-post a:focus-visible::after{outline:3px solid var(--dying)}.ds-post time{color:var(--muted);font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}",
+      "refersTo": "post-row"
+    },
+    {
+      "name": "Rule field",
+      "kind": "input",
+      "description": "The editable automaton rule, set as display type.",
+      "html": "<div class=\"ds-rule\"><input id=\"ds-rule\" value=\"B3/S23\" spellcheck=\"false\"><label for=\"ds-rule\">Change the rule</label></div>",
+      "css": ".ds-rule input{box-sizing:border-box;display:block;width:100%;height:70px;padding:0;border:0;border-radius:0;background:none;color:var(--bone);font:650 64px/1.1 var(--sans);letter-spacing:-.01em;caret-color:var(--born)}.ds-rule input:focus{outline:none;box-shadow:0 3px 0 var(--dying)}.ds-rule input[aria-invalid=\"true\"]{box-shadow:0 3px 0 var(--born)}.ds-rule label{color:var(--muted);font:500 17px/1.55 var(--sans)}",
+      "refersTo": "rule-input"
+    },
+    {
+      "name": "Code block",
+      "kind": "custom",
+      "description": "Code in an article.",
+      "html": "<pre class=\"ds-pre\" tabindex=\"0\"><code>{<span class=\"ds-k\">\"version\"</span>: <span class=\"ds-s\">\"1.0\"</span>}</code></pre>",
+      "css": ".ds-pre{margin:0;padding:22px 24px;overflow-x:auto;background:#070c27;color:var(--muted);font:400 16px/1.6 var(--mono)}.ds-k{color:var(--dying)}.ds-s{color:#ffb09c}.ds-pre:focus-visible{outline:3px solid var(--dying);outline-offset:4px}",
+      "refersTo": "code-block"
+    },
+    {
+      "name": "Demo frame",
+      "kind": "custom",
+      "description": "Static outline of demo-specimen, defined in js/specimen.js.",
+      "html": "<section class=\"ds-demo\"><header><p>A joy to use</p><button type=\"button\">Reset</button></header><div class=\"ds-stage\"></div><footer>What to try.</footer></section>",
+      "css": ".ds-demo{background:var(--ground-raised);font:400 16px/1.5 var(--sans)}.ds-demo header{display:flex;align-items:center;min-height:52px;padding:8px 20px}.ds-demo p{margin:0 auto 0 0;color:var(--bone);font-size:17px;font-weight:650}.ds-demo button{min-height:36px;padding:0;border:0;background:none;color:var(--muted);font:600 15px/1 var(--sans);cursor:pointer}.ds-demo button:hover,.ds-demo button:active{color:var(--bone)}.ds-demo button:focus-visible{outline:3px solid var(--dying);outline-offset:3px}.ds-stage{height:120px}.ds-demo footer{padding:14px 20px 18px;color:var(--muted)}",
+      "refersTo": "demo-frame"
+    },
+    {
+      "name": "Next post",
+      "kind": "nav",
+      "description": "Bone band that ends an article.",
+      "html": "<nav class=\"ds-next\"><a href=\"#\"><span>Older</span><strong>Free as in beer, part 2 - EmDash.</strong></a></nav>",
+      "css": ".ds-next{padding:44px var(--gutter) 52px;background:var(--bone);font:600 19px/1.55 var(--sans)}.ds-next a{color:var(--ground);text-decoration:none}.ds-next span{display:block;font-size:17px;font-weight:500}.ds-next strong{display:block;margin-top:4px;font-size:clamp(28px,3.4vw,50px);font-weight:720;line-height:1.08;letter-spacing:-.015em}.ds-next a:hover strong,.ds-next a:active strong{text-decoration:underline 4px var(--born)}.ds-next a:focus-visible{outline:3px solid var(--ground);outline-offset:4px}",
+      "refersTo": "next-post"
+    }
+  ],
+  "narrative": {
+    "northStar": "The page grows from a rule",
+    "overview": "Each page has a word. The page runs it through the Game of Life and stacks every generation behind the last as a layer of cubes. The drawing is computed in the browser and visitors can change it: edit the rule, flip a cell on the homepage, or point at a post to grow its word.\n\nEverything else is plain: large bold sans text on navy, no cards, no icons for decoration. The homepage is loud on the left and readable on the right. An article has one strip of cubes above its title, then stays quiet.",
+    "keyCharacteristics": [
+      "One live drawing, the sculpture, instead of illustrations.",
+      "Navy, bone, coral and teal, always flat.",
+      "Square corners everywhere.",
+      "One typeface, with its mono for code.",
+      "The page answers actions with coral and with growth."
+    ],
+    "rules": [
+      {
+        "name": "The Newborn Rule",
+        "body": "Coral means something just changed or is being pointed at. It is never a background for a section or a color for body text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bone Band Rule",
+        "body": "On bone, focus outlines switch from teal to navy, because teal does not show there. Coral on bone is only ever an underline.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do give every new post a `data-word` that can be drawn with the existing glyphs, or draw the missing one.",
+      "Do keep article text to 41rem and let only demos go wider, up to 56rem.",
+      "Do use coral for hover and change, and teal for focus.",
+      "Do switch focus outlines to navy on bone.",
+      "Do keep every post readable and reachable without the drawing."
+    ],
+    "donts": [
+      "Don't add rounded corners, drop shadows, glows or gradients to the interface.",
+      "Don't use the side and underside tones outside the drawing.",
+      "Don't add another typeface, or set anything but code in the mono.",
+      "Don't put posts in cards or draw lines between them.",
+      "Don't put another sculpture beside article text; the banner is the only one there."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "8d38caf6e3ffb2a7c8e4e0eb9c116dafe92adc8513d8e8effa85daedd1f6666f"
+  }
+}

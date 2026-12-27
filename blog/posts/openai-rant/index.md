@@ -3,6 +3,8 @@ date: 1-21-2026
 tags:
   - Rant
   - AI
+word: OTTER
+teaser: 'Next Tuesday you will befriend a baby otter.'
 ---
 
 # Who (or What) Wrote OpenAI's Documentation?

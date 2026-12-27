@@ -4,6 +4,8 @@ tags:
   - TS
   - AI
   - Code
+word: GRAPH
+teaser: 'My "Initial Commit" post did not age well.'
 ---
 
 # Less Sloppy Slop - Tinier Abstractions for LLM

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harry's Blog</title>
+  <meta name="description" content="Hello, my name is Harry. I am a full-stack engineer by trade with passion for tech both code and non-code.">
+  <meta name="theme-color" content="#0b1236">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script type="module" src="js/home.js"></script>
+</head>
+<body>
+  <a class="skip" href="#posts">Skip to the posts</a>
+  <header class="site-header">
+    <a class="site-name" href="index.html">Harry</a>
+    <nav aria-label="Main">
+      <a href="#posts">Posts</a>
+      <a href="#interests">Interests</a>
+      <a href="https://github.com/harrylovescode">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="sr-only">Harry's Blog</h1>
+
+    <section class="growth" id="posts" aria-label="Posts">
+      <div class="growth-stage">
+        <noscript><p>Harry's name grows here when JavaScript is on. The posts work without it.</p></noscript>
+      </div>
+
+      <div class="first">
+        <article class="lead" data-word="FEEDBACK">
+          <h2><a href="feedback.html">The Feedback Loop</a></h2>
+          <time datetime="2026-12-19">Dec 19, 2026</time>
+          <a class="read" href="feedback.html" aria-label="Read The Feedback Loop">Read it</a>
+        </article>
+
+        <ul class="posts">
+          <li class="post" data-word="EMDASH">
+            <h3><a href="https://harrylovescode.github.io/posts/emdash-in-browser">Free as in beer, part 2 - EmDash.</a></h3>
+            <time datetime="2026-12-15">Dec 15, 2026</time>
+          </li>
+          <li class="post" data-word="COOKIE">
+            <h3><a href="https://harrylovescode.github.io/posts/payload-in-browser">Free as in beer - webcontainers.</a></h3>
+            <time datetime="2026-12-13">Dec 13, 2026</time>
+          </li>
+          <li class="post" data-word="BSIZE">
+            <h3><a href="https://harrylovescode.github.io/posts/bsize-llc">Starting Something: bsize</a></h3>
+            <time datetime="2026-12-08">Dec 8, 2026</time>
+          </li>
+          <li class="post" data-word="RM2">
+            <h3><a href="https://harrylovescode.github.io/posts/remarkable-2-browser">Porting a full browser to the RM2</a></h3>
+            <time datetime="2026-10-20">Oct 20, 2026</time>
+          </li>
+          <li class="post" data-word="UBUNTU">
+            <h3><a href="https://harrylovescode.github.io/posts/reminiscing">Reminiscing</a></h3>
+            <time datetime="2026-10-14">Oct 14, 2026</time>
+          </li>
+        </ul>
+
+        <form class="rule" novalidate>
+          <input id="rule" name="rule" value="B3/S23" size="8" maxlength="21" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-describedby="rule-note">
+          <div class="rule-row">
+            <label for="rule">Change the rule</label>
+            <button class="rule-next" type="button">Try HighLife</button>
+          </div>
+          <p class="rule-note" id="rule-note" role="status">Or click any cell in the name.</p>
+        </form>
+      </div>
+
+      <div class="rest">
+        <h2>Earlier</h2>
+        <ul class="posts">
+          <li class="post" data-word="HOME">
+            <h3><a href="https://harrylovescode.github.io/posts/small-update">A Little Update</a></h3>
+            <p>Life has been busy. In one year, I got married and bought my first home.</p>
+            <time datetime="2026-03-24">Mar 24, 2026</time>
+          </li>
+          <li class="post" data-word="AGENTS">
+            <h3><a href="https://harrylovescode.github.io/posts/tinyagent">TinyAgents - Sandboxed, Standalone Fragments</a></h3>
+            <p>I won't judge, although I may be jealous of your setup.</p>
+            <time datetime="2026-01-25">Jan 25, 2026</time>
+          </li>
+          <li class="post" data-word="DENO">
+            <h3><a href="https://harrylovescode.github.io/posts/deno-python-wasm">Quick and dirty semi-safe environments with Deno + Wasm</a></h3>
+            <p>I'm not sure I could sleep at night if an fully autonomous agent is rushing around with a fully-fledged Python environment.</p>
+            <time datetime="2026-01-22">Jan 22, 2026</time>
+          </li>
+          <li class="post" data-word="OTTER">
+            <h3><a href="https://harrylovescode.github.io/posts/openai-rant">Who (or What) Wrote OpenAI's Documentation?</a></h3>
+            <p>Next Tuesday you will befriend a baby otter.</p>
+            <time datetime="2026-01-21">Jan 21, 2026</time>
+          </li>
+          <li class="post" data-word="GRAPH">
+            <h3><a href="https://harrylovescode.github.io/posts/tinygraph">Less Sloppy Slop - Tinier Abstractions for LLM</a></h3>
+            <p>My “Initial Commit” post did not age well.</p>
+            <time datetime="2026-01-18">Jan 18, 2026</time>
+          </li>
+          <li class="post" data-word="COMMIT">
+            <h3><a href="https://harrylovescode.github.io/posts/initial-commit">Initial Commit</a></h3>
+            <p>So here we go, hopefully this blog doesn't end the same way the others have.</p>
+            <time datetime="2025-01-01">Jan 1, 2025</time>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="about" id="interests" aria-labelledby="hello">
+      <h2 id="hello">Hello, my name is Harry. I am a full-stack engineer by trade with passion for tech both code and non-code.</h2>
+      <div class="about-text">
+        <p>The majority of my time currently is spent with Python and TypeScript, but I am looking for an opportunity to get back into Golang and work with Zig. Despite being classically trained, and self-taught, a Software Engineer, I have a vast interest in a wide array of other topics.</p>
+        <p>Nowadays, I rarely publish FOSS tools I build, but I am trying to get back into it with very focused and tailored solutions that attempt to solve, or better understand the issues I face day-to-day. A lot of my workdays tend to be filled with highly complex &amp; robust solutions, so in my free-time, I prefer the back-to-basics and KISS philosophies.</p>
+      </div>
+      <dl class="interests">
+        <div>
+          <dt>AI &amp; ML</dt>
+          <dd>Generative AI, self-hosted models, and machine learning from scratch. From neural networks to agentic frameworks, I prefer to build my own minimal and hyperspecific tooling to have maximum control.</dd>
+        </div>
+        <div>
+          <dt>Tool &amp; Test Driven Development</dt>
+          <dd>Creating focused, maintainable tooling that enable developers to work faster and safer. I advocate for tooling first, rather than later which I frequently refer to as the "fly-wheel" effect.</dd>
+        </div>
+        <div>
+          <dt>Data</dt>
+          <dd>Synthetic data generation for NLP, computer vision, and OCR. Creating robust datasets from scratch. In some cases, this builds on my passion for 3D rendering.</dd>
+        </div>
+        <div>
+          <dt>DevOps &amp; Infrastructure</dt>
+          <dd>Orchestration, Proxmox, Docker, Kubernetes, reverse proxies, and self-hosted DevOps pipelines. I am a part-time sysadmin with my own dedicated 18U cluster.</dd>
+        </div>
+        <div>
+          <dt>Web &amp; Frontend</dt>
+          <dd>Static site generation, lightweight frameworks like HTMX and Svelte—the alternatives to the mainstream. While I still work with Next.js and a bit of Angular in the office, I tend to only introduce them when necessary.</dd>
+        </div>
+        <div>
+          <dt>Systems Programming</dt>
+          <dd>Niche languages, rewrites in Rust (a bit cliche, I know), performance optimization, and language design exploration. From building my own bundlers to late nights with Rust and Go, I love a break to get low-level.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="farewell">
+    <div class="farewell-stage"></div>
+    <p>Until next time, cheers.</p>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/harrylovescode">GitHub</a>
+      <a href="https://harrylovescode.github.io/rss.xml">RSS</a>
+    </nav>
+  </footer>
+</body>
+</html>

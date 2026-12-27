@@ -1,13 +1,6 @@
-<section class="row intro" aria-label="Introduction">
-  <div class="rail">
-    <img class="mark" src="/android-chrome-192x192.png" width="72" height="72"
-      alt="Silhouette of an ape facing a monolith">
-  </div>
-  <div class="column">
-    <h1>
-      Hello, my name is Harry. I am a full-stack engineer by trade with passion
-      for tech both code and non-code.
-    </h1>
-    <a href="/interests">More about me and my interests</a>
-  </div>
-</section>
+<main id="content">
+  <h1 class="sr-only">Harry's Blog</h1>
+  {% include "landing-list.html" %}
+  {% include "interests.html" %}
+</main>
+{% include "farewell.html" %}

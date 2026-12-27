@@ -4,6 +4,8 @@ tags:
   - Code
   - Tutorial
   - AI
+word: AGENTS
+teaser: 'I won''t judge, although I may be jealous of your setup.'
 ---
 
 # TinyAgents - Sandboxed, Standalone Fragments

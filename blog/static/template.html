@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="vhjWXxeHrsaOVq7wAOJUHozRSKCC9mQVtKxaNqzJAWs" />
   <meta name="description" content="{{ meta.description | e }}" />
-  <meta name="theme-color" content="#16191d" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1236" />
   <meta property="og:site_name" content="Harry's Blog" />
   <meta property="og:type" content="{{ meta.type }}" />
   <meta property="og:title" content="{{ meta.title | e }}" />
@@ -26,56 +25,38 @@
   {% if meta.json_ld %}
   <script type="application/ld+json">{{ meta.json_ld }}</script>
   {% endif %}
-  <link rel="preload" href="/fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/IBMPlexMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  {% if 'class="mermaid"' in content %}
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js"
     integrity="sha512-5TKaYvhenABhlGIKSxAWLFJBZCSQw7HTV7aL1dJcBokM/+3PNtfgJFlv8E6Us/B1VMlQ4u8sPzjudL9TEQ06ww=="
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="/mermaid-init.js"></script>
+  {% endif %}
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="alternate" type="application/atom+xml" title="Harry's Blog" href="/rss.xml" />
   <link rel="stylesheet" href="/styles.css" />
+  {% if "<demo-specimen" in content %}
   <script src="/specimen.js"></script>
+  {% endif %}
+  <script type="module" src="/{{ script }}"></script>
+  <script defer src="/prefetch-nav.js"></script>
 </head>
 
 <body>
-  <script defer src="/mermaid-init.js"></script>
-  <script defer src="/prefetch-nav.js"></script>
-  <header class="site-header container">
-    <div class="header-bar">
-      <a href="/" class="site-title">Harry's Blog</a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="/" {% if section == "writing" %}aria-current="page"{% endif %}>Writing</a>
-        <a href="/interests" {% if section == "about" %}aria-current="page"{% endif %}>About</a>
-        <a href="https://github.com/harrylovescode" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="/rss.xml">RSS</a>
-      </nav>
-    </div>
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="site-header">
+    <a class="site-name" href="/">Harry</a>
+    <nav aria-label="Main">
+      <a href="/#posts">Posts</a>
+      <a href="/#interests" {% if section == "interests" %}aria-current="page"{% endif %}>Interests</a>
+      <a href="https://github.com/harrylovescode">GitHub</a>
+    </nav>
   </header>
-  <main id="content" class="container">{{ content|safe }}</main>
-  <footer class="site-footer container">
-    <div class="footer-bar">
-      <div>
-        <p>&copy; 2026 Harry. All rights reserved.</p>
-        <p>Rendered with
-          <svg class="heart" role="img" aria-label="love" width="12" height="12" viewBox="0 0 24 24"
-            fill="currentColor">
-            <path
-              d="M12 21s-8.5-5.4-9.7-11.1C1.5 6.2 3.8 3.5 7 3.5c2.1 0 3.9 1.2 5 3 1.1-1.8 2.9-3 5-3 3.2 0 5.5 2.7 4.7 6.4C20.5 15.6 12 21 12 21z">
-            </path>
-          </svg>
-          by my own SSG.</p>
-      </div>
-
-      <div class="footer-links">
-        <a href="https://github.com/harrylovescode" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="/rss.xml">RSS</a>
-      </div>
-    </div>
-  </footer>
+  {{ content|safe }}
 </body>
 
 </html>

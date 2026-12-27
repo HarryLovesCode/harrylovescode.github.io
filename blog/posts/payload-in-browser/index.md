@@ -3,6 +3,7 @@ date: 12-13-2026
 tags:
   - Update
   - Web
+word: COOKIE
 ---
 
 # Free as in beer - webcontainers.

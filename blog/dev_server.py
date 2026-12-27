@@ -6,54 +6,14 @@ from pathlib import Path
 from aiohttp import web
 from watchfiles import awatch
 
+# A full reload: the pages' scripts draw into the content, so it can't be swapped
+# out underneath them. Browsers keep the scroll position.
 RELOAD_SCRIPT = """
 <script>
   (function () {
-    async function applyUpdate() {
-      try {
-        const res = await fetch(location.href, { cache: "no-store" });
-        const text = await res.text();
-        const doc = new DOMParser().parseFromString(text, "text/html");
-
-        const newContent = doc.querySelector("#content");
-        const oldContent = document.querySelector("#content");
-        if (newContent && oldContent) {
-          // Replace content
-          oldContent.replaceWith(newContent);
-
-          if (window.mermaid && typeof renderMermaid === "function") {
-            try {
-              mermaidInitialized = false;
-              renderMermaid();
-            } catch (e) {
-              console.error("renderMermaid error", e);
-            }
-          }
-        } else {
-          // Fallback to full reload
-          location.reload();
-        }
-
-        const newTitle = doc.querySelector("title");
-        if (newTitle) document.title = newTitle.textContent;
-      } catch (e) {
-        console.error("applyUpdate error", e);
-        location.reload();
-      }
-    }
-
-    try {
-      const proto = location.protocol === "https:" ? "wss://" : "ws://";
-      const ws = new WebSocket(proto + location.host + "/ws");
-      ws.onmessage = () => {
-        applyUpdate();
-      };
-      ws.onclose = () => {
-        console.log("reload socket closed");
-      };
-    } catch (e) {
-      console.error("live-reload error", e);
-    }
+    const proto = location.protocol === "https:" ? "wss://" : "ws://";
+    const ws = new WebSocket(proto + location.host + "/ws");
+    ws.onmessage = () => location.reload();
   })();
 </script>
 """
@@ -140,7 +100,7 @@ async def on_startup(app):
 
 async def run_dev(ssg_func, host="127.0.0.1", port=8000, watch_paths=None):
     if watch_paths is None:
-        watch_paths = ["static", "pages", "posts"]
+        watch_paths = ["static", "pages", "posts", "templates"]
 
     # Convert string paths to Path objects for more reliable watching
     watch_paths = [Path(p) if isinstance(p, str) else p for p in watch_paths]

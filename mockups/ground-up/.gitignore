@@ -1,0 +1,10 @@
+# Working files from the design rounds. Only the approved picture is kept.
+.impeccable/*
+!.impeccable/config.json
+!.impeccable/candidates.md
+!.impeccable/design.json
+!.impeccable/surfaces/
+!.impeccable/mocks/
+.impeccable/mocks/*
+!.impeccable/mocks/grid-depth.png
+!.impeccable/mocks/grid-depth.png.json

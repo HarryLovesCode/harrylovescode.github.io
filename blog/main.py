@@ -8,14 +8,13 @@ import shutil
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
-from itertools import groupby
 from pathlib import Path
 from typing import Dict, List, Set, Tuple
 
 import markdown2
 import yaml
 from images import compress_image, filter_invalid_images, image_size
-from jinja2 import Template
+from jinja2 import Environment, FileSystemLoader, Template
 from og import render_card
 from rss import SITE_URL, write_feed
 
@@ -31,7 +30,13 @@ PHOTO_PARAGRAPH = r"<p><img [^>]*/></p>"
 PHOTO_RUN = re.compile(rf"{PHOTO_PARAGRAPH}(?:\s*{PHOTO_PARAGRAPH})+")
 
 # Which header nav item each static page belongs to
-PAGE_SECTIONS = {"index": "writing", "interests": "about"}
+PAGE_SECTIONS = {"interests": "interests"}
+
+# The script each kind of page runs, from static/
+HOME_SCRIPT, PAGE_SCRIPT, POST_SCRIPT = "home.js", "farewell.js", "article.js"
+
+# What the sculpture can grow: the glyphs in static/grid.js, in a width that fits
+SCULPTURE_WORD = re.compile(r"[A-Z0-9]{1,9}")
 
 # Files beside a post's index.md that are published as they are
 POST_ASSET_SUFFIXES = {".js", ".css"}
@@ -149,11 +154,28 @@ class Post:
     body_html: str  # article without title and tags, used by the pages
     reading_minutes: int
     description: str | None  # front-matter override of the excerpt
+    word: str  # what the sculpture grows for this post
+    teaser: str  # one line for the landing page
     link_path: Path  # relative path used in links
 
     @property
     def url(self) -> str:
         return "/" + self.link_path.with_suffix("").as_posix()
+
+    @property
+    def name(self) -> str:
+        """The title up to its first " - "."""
+        return self.title.partition(" - ")[0]
+
+    @property
+    def subtitle(self) -> str:
+        return self.title.partition(" - ")[2]
+
+    @property
+    def sections(self) -> list[tuple[str, str]]:
+        """(id, text) of each H2, for the table of contents."""
+        found = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', self.body_html, re.DOTALL)
+        return [(id, re.sub(r"<[^>]+>", "", heading)) for id, heading in found]
 
     @property
     def og_image_path(self) -> str:
@@ -270,6 +292,27 @@ def extract_excerpt(body: str) -> str:
         return clipped.rstrip(" .,;:") + "..."
 
     return text
+
+
+def pick_word(chosen: object, title: str, post_code: str) -> str:
+    """
+    The word a post's sculpture grows: `word` from its front matter, or else
+    the longest word of the title that fits.
+    """
+    if chosen is not None:
+        word = str(chosen).upper()
+        if SCULPTURE_WORD.fullmatch(word):
+            return word
+        logging.warning(
+            f"Can't draw word '{chosen}' in {post_code}: use 1-9 letters or digits"
+        )
+    words = re.findall(r"[A-Z0-9]+", title.upper())
+    fitting = [word for word in words if SCULPTURE_WORD.fullmatch(word)]
+    return max(fitting, key=len, default="HARRY")
+
+
+def first_sentence(text: str) -> str:
+    return re.split(r"(?<=[.!?])\s", text, maxsplit=1)[0]
 
 
 def convert_markdown(md: str) -> str:
@@ -427,6 +470,9 @@ def process_post(
         body_html=body_html,
         reading_minutes=reading_minutes,
         description=metadata.get("description"),
+        word=pick_word(metadata.get("word"), title, post_code),
+        # The excerpt holds entities from markdown2; the template escapes again
+        teaser=metadata.get("teaser") or first_sentence(html.unescape(excerpt_text)),
         link_path=link_path,
     )
 
@@ -436,13 +482,14 @@ def render_template(
     content: str,
     pages: List[Page],
     meta: Meta,
+    script: str,
     section: str | None = None,
 ) -> str:
     """
     Render a Jinja2 template using content + page nav context.
     """
     return Template(template).render(
-        content=content, pages=pages, meta=meta, section=section
+        content=content, pages=pages, meta=meta, script=script, section=section
     )
 
 
@@ -476,31 +523,10 @@ def render_posts(
             older = articles[index + 1] if index + 1 < len(articles) else None
 
         content = build_post_content(post, older, newer)
-        rendered = render_template(template, content, pages, post.meta)
+        rendered = render_template(template, content, pages, post.meta, POST_SCRIPT)
         out_path = output_dir / f"{post.code}.html"
         out_path.write_text(rendered, encoding="utf-8")
         logging.info(f"Rendered {post.code} → {out_path.name}")
-
-
-def build_landing_list(posts: List[Post]) -> str:
-    """
-    Return the HTML snippet for the landing page list of posts, grouped by year.
-
-    *posts* must be sorted newest first.
-    """
-    if not posts:
-        return ""
-
-    landing_template = (Config.base_dir / "templates" / "landing-list.html").read_text(
-        encoding="utf-8"
-    )
-    template = Template(landing_template)
-    years = [
-        (year, list(group))
-        for year, group in groupby(posts, key=lambda post: post.date.year)
-    ]
-
-    return template.render(years=years)
 
 
 def render_pages(
@@ -510,17 +536,16 @@ def render_pages(
     output_dir: Path,
 ) -> None:
     """
-    Render the static pages (including index with post list).
+    Render the static pages. Each is a Jinja2 template that is given the posts,
+    newest first, and can include the others and anything in templates/.
     """
-    landing_list = build_landing_list(posts)
+    env = Environment(
+        loader=FileSystemLoader([Config.pages_dir, Config.base_dir / "templates"])
+    )
 
     for page in pages:
-        page_path = Config.pages_dir / page.filename
-        page_content = page_path.read_text(encoding="utf-8")
-
-        content = page_content
-        if page.name == "index":
-            content += landing_list
+        section = PAGE_SECTIONS.get(page.name)
+        content = env.get_template(page.filename).render(posts=posts, section=section)
 
         if page.name == "index":
             meta = Meta(title=SITE_NAME, description=SITE_DESCRIPTION, path="/")
@@ -531,7 +556,12 @@ def render_pages(
                 path=f"/{page.name}",
             )
         rendered_page = render_template(
-            template, content, pages, meta, PAGE_SECTIONS.get(page.name)
+            template,
+            content,
+            pages,
+            meta,
+            HOME_SCRIPT if page.name == "index" else PAGE_SCRIPT,
+            section,
         )
         out_name = "index.html" if page.name == "index" else page.filename
         out_path = output_dir / out_name
